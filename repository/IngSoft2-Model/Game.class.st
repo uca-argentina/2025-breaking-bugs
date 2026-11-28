@@ -272,10 +272,10 @@ Game >> playRoundUsing: aCard of: theSpaceship to: targetSpaceship [
 
 ]
 
-{ #category : 'behavior' }
+{ #category : 'initialization' }
 Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship [
 
-	| positionsToAdvance newPosition card targetSpaceship aSpaceshipNew|
+	| positionsToAdvance newPosition card targetSpaceship |
 	positionsToAdvance := self getAllDiceValuesFrom: dice.
 	
 	newPosition :=  aSpaceship obtainNewPosition: positionsToAdvance.
@@ -284,24 +284,21 @@ Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship
 	aSpaceship moveToPosition: newPosition.
 	
 	board applyTileEffectTo: aSpaceship in: self.
-	aSpaceshipNew := spaceships detect: [ :each | each = aSpaceship ].
 	
-	activatedAtomicBomb ifFalse: [battle checkForBattleIfNeededWith: aSpaceshipNew].
-	hasFinished := aSpaceshipNew hasReached: lapsToWin.
+	activatedAtomicBomb ifFalse: [battle checkForBattleIfNeededWith: aSpaceship].
+	hasFinished := aSpaceship hasReached: lapsToWin.
 	
 	"Si el destino no es valido entonces la carta pierde su efecto"
-	targetSpaceship := self checkValid: aTargetSpaceship for: aSpaceshipNew inCard: aCard.
+	targetSpaceship := self checkValid: aTargetSpaceship for: aSpaceship inCard: aCard.
 	card := aCard checkIfEffectCanBeApplyToTarget: targetSpaceship.
 	
-	card := aSpaceshipNew extractCardIfAvailable: card.
+	card := aSpaceship extractCardIfAvailable: card.
 	card class = CancelationCard
 		ifTrue: [
-		card implementEffect: activePermanentCards last by:aSpaceshipNew to: aTargetSpaceship in: self.]
-		ifFalse: [ card implementEfectBy: aSpaceshipNew on: targetSpaceship in: self ].
+		card implementEffect: activePermanentCards last by: aSpaceship to: aTargetSpaceship in: self.]
+		ifFalse: [ card implementEfectBy: aSpaceship on: targetSpaceship in: self ].
 
 	card isPermanent ifTrue: [ activePermanentCards add: card ].
-
-
 ]
 
 { #category : 'behavior' }
@@ -336,10 +333,4 @@ Game >> registerAppliedEffect: anEffect [
 Game >> registerThrownCard: aCard [
 
 	cardsThrown := aCard
-]
-
-{ #category : 'behavior' }
-Game >> updateValues: aSpaceship [
-	spaceships := spaceships collect: [ :each |
-		each = aSpaceship ifTrue: [ aSpaceship ] ifFalse: [ each ] ].
 ]

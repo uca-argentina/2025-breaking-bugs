@@ -18,12 +18,9 @@ ObtainCard class >> with: aSpecificCard [
 	^ self new initializeWith: [ aSpecificCard ].
 ]
 
-{ #category : 'operations' }
+{ #category : 'initialization' }
 ObtainCard >> applyTo: aSpaceship in: aGame [
-	|aNewSpaceship|
-	aNewSpaceship := aSpaceship addNewCard: (cardSupplier value).
-	aGame updateValues: aNewSpaceship.
-	
+	aSpaceship receiveCard: cardSupplier value
 ]
 
 { #category : 'initialization' }
