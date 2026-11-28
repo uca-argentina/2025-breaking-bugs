@@ -31,8 +31,9 @@ BoardTest >> testCreatingABoardWithSize20AndWormholeFrom4To9 [
 	| aBoard aSize |
 	aSize := 20.
 	aBoard := Board withSize: aSize andWormholeFrom: 4 to: 9.
-	self assert: (aBoard checkSize: aSize).
-	self assert: (aBoard hasWormholeFrom: 4 to: 9)
+
+	self assert: (aBoard checkSize: (Distance inParsecs: aSize)).
+	self assert: (aBoard hasWormholeFrom: (Distance inParsecs: 4) to: (Distance inParsecs: 9))
 ]
 
 { #category : 'tests' }
@@ -41,8 +42,8 @@ BoardTest >> testCreatingABoardWithSizeInLightYearsAndWormhole [
 	| aBoard aSize |
 	aSize := 60.
 	aBoard := Board withSizeInLightYears: aSize andWormholeFrom: 12 to: 27.
-	self assert: (aBoard checkSize: aSize ).
-	self assert: (aBoard hasWormholeFrom: 12 to: 27)
+	self assert: (aBoard checkSize: (Distance inLightYears: aSize)).
+	self assert: (aBoard hasWormholeFrom: (Distance inLightYears: 12) to: (Distance inLightYears: 27))
 ]
 
 { #category : 'tests' }
@@ -73,8 +74,8 @@ BoardTest >> testCreatingABoardWithSizeInLightYearsAndWormholeAndTiles [
 		setLapsToWinTo: 2;
 		build.
 		
-	self assert: (board checkSize: finishLine).
-	self assert: (board hasWormholeFrom: 12 to: 45).
+	self assert: (board checkSize: (Distance inLightYears: finishLine)).
+	self assert: (board hasWormholeFrom: (Distance inLightYears: 12) to: (Distance inLightYears: 45)).
 	self assert: (board getTiles) equals: tileCollection .
 ]
 
@@ -153,7 +154,8 @@ BoardTest >> testWhenCreatingABoardWithSize20ThenSizeIs20 [
 	| aBoard aSize |
 	aSize := 20.
 	aBoard := Board withSize: aSize andWormholeFrom: 4 to: 9.
-	self assert: (aBoard checkSize: aSize)
+	self assert: (aBoard checkSize: (Distance inParsecs: aSize))
+	
 ]
 
 { #category : 'tests' }

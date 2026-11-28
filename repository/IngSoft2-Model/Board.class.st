@@ -5,7 +5,6 @@ Class {
 		'wormholeEntry',
 		'wormholeExit',
 		'tiles',
-		'isInParcecs',
 		'length'
 	],
 	#category : 'IngSoft2-Model',
@@ -60,7 +59,7 @@ Board class >> validateSize: aSize andWormholeFrom: wormholeEntry to: wormholeEx
 ]
 
 { #category : 'as yet unclassified' }
-Board class >> withLength: aLength andWormholeFrom: anEntry to: anExit and: tiles valueIsInParcecs: ifItIsInParcecs [
+Board class >> withLength: aLength andWormholeFrom: anEntry to: anExit and: tiles [
 
 	self
 		validateSize: aLength asWholeParsecs
@@ -71,7 +70,6 @@ Board class >> withLength: aLength andWormholeFrom: anEntry to: anExit and: tile
 		  andLength: aLength
 		  andWormholeFrom: anEntry
 		  to: anExit
-		  valueIsInParcecs: ifItIsInParcecs
 ]
 
 { #category : 'as yet unclassified' }
@@ -88,22 +86,10 @@ Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit [
 Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles [
 
 	^ self
-		  withSize: aSize
-		  andWormholeFrom: wormholeEntry
-		  to: wormholeExit
-		  and: tiles
-		  valueIsInParcecs: true
-]
-
-{ #category : 'as yet unclassified' }
-Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles valueIsInParcecs: ifItIsInParcecs [
-
-	^ self
 		  withLength: (Distance inParsecs: aSize)
 		  andWormholeFrom: (Distance inParsecs: wormholeEntry)
 		  to: (Distance inParsecs: wormholeExit)
 		  and: tiles
-		  valueIsInParcecs: ifItIsInParcecs
 ]
 
 { #category : 'as yet unclassified' }
@@ -127,7 +113,6 @@ Board class >> withSizeInLightYears: aSize andWormholeFrom: wormholeEntry to: wo
 		  andWormholeFrom: (Distance inLightYears: wormholeEntry)
 		  to: (Distance inLightYears: wormholeExit)
 		  and: tiles
-		  valueIsInParcecs: false
 ]
 
 { #category : 'initialization' }
@@ -140,9 +125,8 @@ Board >> applyTileEffectTo: aSpaceship in: aGame [
 ]
 
 { #category : 'initialization' }
-Board >> checkSize: size [
-	isInParcecs ifTrue: [ ^ self sizeInTiles = size ].
-	^ self sizeInTiles = (size // 3)
+Board >> checkSize: aDistance [
+	^ length = aDistance
 ]
 
 { #category : 'initialization' }
@@ -169,9 +153,7 @@ Board >> createPositionTable: spaceships [
 
 { #category : 'initialization' }
 Board >> getSize [
-	isInParcecs ifTrue: [ ^ self sizeInTiles ].
-	^ self sizeInTiles * 3
-
+	^ self sizeInTiles
 ]
 
 { #category : 'as yet unclassified' }
@@ -180,19 +162,16 @@ Board >> getTiles [
 ]
 
 { #category : 'initialization' }
-Board >> hasWormholeFrom: aWormholeEntry to: aWormholeExit [
-	isInParcecs ifTrue: [
-		^ self wormholeEntryTile = aWormholeEntry and: [ self wormholeExitTile = aWormholeExit ] ].
-	^ self wormholeEntryTile = (aWormholeEntry // 3) and: [ self wormholeExitTile = (aWormholeExit // 3) ]
+Board >> hasWormholeFrom: anEntry to: anExit [
+	^ wormholeEntry = anEntry and: [ wormholeExit = anExit ]
 ]
 
 { #category : 'initialization' }
-Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anEntry to: anExit valueIsInParcecs: ifItIsInParcecs [
+Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anEntry to: anExit [
 	length := aLength.
 	tiles := aTileCollection.
 	wormholeEntry := anEntry.
-	wormholeExit := anExit.
-	isInParcecs := ifItIsInParcecs
+	wormholeExit := anExit
 ]
 
 { #category : 'initialization' }
