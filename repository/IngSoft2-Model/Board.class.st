@@ -2,11 +2,11 @@ Class {
 	#name : 'Board',
 	#superclass : 'Object',
 	#instVars : [
-		'aSize',
 		'wormholeEntry',
 		'wormholeExit',
 		'tiles',
-		'isInParcecs'
+		'isInParcecs',
+		'length'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -49,21 +49,43 @@ Board class >> validateAreNotNegative: wormholeEntry and: wormholeExit [
 		Error signal: 'The wormhole cannot have negative entry or exit' ]
 ]
 
-{ #category : 'creation' }
+{ #category : 'as yet unclassified' }
+Board class >> validateSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit [
+
+	self validate: aSize.
+	self validateAreNotNegative: wormholeEntry and: wormholeExit.
+	self validate: wormholeEntry and: wormholeExit within: aSize.
+	self validate: wormholeEntry notEqualTo: wormholeExit.
+	self validate: wormholeEntry isLowerThan: wormholeExit
+]
+
+{ #category : 'as yet unclassified' }
+Board class >> withLength: aLength andWormholeFrom: anEntry to: anExit and: tiles valueIsInParcecs: ifItIsInParcecs [
+
+	self
+		validateSize: aLength asWholeParsecs
+		andWormholeFrom: anEntry asWholeParsecs
+		to: anExit asWholeParsecs.
+	^ self new
+		  initializeWith: tiles
+		  andLength: aLength
+		  andWormholeFrom: anEntry
+		  to: anExit
+		  valueIsInParcecs: ifItIsInParcecs
+]
+
+{ #category : 'as yet unclassified' }
 Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit [
 
-	| tiles |
-	self validate: aSize.
+	^ self
+		  withSize: aSize
+		  andWormholeFrom: wormholeEntry
+		  to: wormholeExit
+		  and: ((1 to: aSize + 1) collect: [ :i | Tile with: NoEffect new ])
+]
 
-	self validateAreNotNegative: wormholeEntry and: wormholeExit.
-
-	self validate: wormholeEntry and: wormholeExit within: aSize.
-
-	self validate: wormholeEntry notEqualTo: wormholeExit.
-
-	self validate: wormholeEntry isLowerThan: wormholeExit.
-	tiles := (1 to: aSize + 1) collect: [ :i | Tile with: NoEffect new ].
-
+{ #category : 'as yet unclassified' }
+Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles [
 
 	^ self
 		  withSize: aSize
@@ -73,66 +95,37 @@ Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit [
 		  valueIsInParcecs: true
 ]
 
-{ #category : 'creation' }
-Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles [
-
-	self validate: aSize.
-
-	self validateAreNotNegative: wormholeEntry and: wormholeExit.
-
-	self validate: wormholeEntry and: wormholeExit within: aSize.
-
-	self validate: wormholeEntry notEqualTo: wormholeExit.
-
-	self validate: wormholeEntry isLowerThan: wormholeExit.
-
-	^ self withSize: aSize andWormholeFrom: wormholeEntry  to: wormholeExit  and: tiles  valueIsInParcecs: true 
-]
-
-{ #category : 'creation' }
+{ #category : 'as yet unclassified' }
 Board class >> withSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles valueIsInParcecs: ifItIsInParcecs [
 
-	self validate: aSize.
-
-	self validateAreNotNegative: wormholeEntry and: wormholeExit.
-
-	self validate: wormholeEntry and: wormholeExit within: aSize.
-
-	self validate: wormholeEntry notEqualTo: wormholeExit.
-
-	self validate: wormholeEntry isLowerThan: wormholeExit.
-
-	^ self new initializeWith: tiles andSize: aSize andWormholeFrom: wormholeEntry to: wormholeExit valueIsInParcecs: ifItIsInParcecs. 
+	^ self
+		  withLength: (Distance inParsecs: aSize)
+		  andWormholeFrom: (Distance inParsecs: wormholeEntry)
+		  to: (Distance inParsecs: wormholeExit)
+		  and: tiles
+		  valueIsInParcecs: ifItIsInParcecs
 ]
 
 { #category : 'as yet unclassified' }
 Board class >> withSizeInLightYears: aSize andWormholeFrom: wormholeEntry to: wormholeExit [
 
-	| aSizeInParcecs wormholeEntryInParcecs wormholeExitInParcecs tiles |
-	aSizeInParcecs := aSize // 3.
-	wormholeEntryInParcecs := wormholeEntry // 3.
-	wormholeExitInParcecs := wormholeExit // 3.
-	tiles:= ((1 to: aSize + 1) collect: [ :i | Tile with: NoEffect new ]).
-	
+	| tiles |
+	tiles := (1 to: (Distance inLightYears: aSize) asWholeParsecs + 1)
+		         collect: [ :i | Tile with: NoEffect new ].
 	^ self
-		  withSize: aSizeInParcecs
-		  andWormholeFrom: wormholeEntryInParcecs
-		  to: wormholeExitInParcecs
+		  withSizeInLightYears: aSize
+		  andWormholeFrom: wormholeEntry
+		  to: wormholeExit
 		  and: tiles
-		  valueIsInParcecs: false
 ]
 
 { #category : 'as yet unclassified' }
 Board class >> withSizeInLightYears: aSize andWormholeFrom: wormholeEntry to: wormholeExit and: tiles [
 
-	| aSizeInParcecs wormholeEntryInParcecs wormholeExitInParcecs |
-	aSizeInParcecs := aSize // 3.
-	wormholeEntryInParcecs := wormholeEntry // 3.
-	wormholeExitInParcecs := wormholeExit // 3.
 	^ self
-		  withSize: aSizeInParcecs
-		  andWormholeFrom: wormholeEntryInParcecs
-		  to: wormholeExitInParcecs
+		  withLength: (Distance inLightYears: aSize)
+		  andWormholeFrom: (Distance inLightYears: wormholeEntry)
+		  to: (Distance inLightYears: wormholeExit)
 		  and: tiles
 		  valueIsInParcecs: false
 ]
@@ -146,54 +139,39 @@ Board >> applyTileEffectTo: aSpaceship in: aGame [
 	tile applyEffectTo: aSpaceship in: aGame
 ]
 
-{ #category : 'testing' }
+{ #category : 'initialization' }
 Board >> checkSize: size [
-	(isInParcecs) ifTrue: [ ^ aSize = size ].
-	^ aSize = (size // 3)
+	isInParcecs ifTrue: [ ^ self sizeInTiles = size ].
+	^ self sizeInTiles = (size // 3)
 ]
 
-{ #category : 'testing' }
+{ #category : 'initialization' }
 Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [
-
-	^ aSpaceshipPosition = wormholeEntry
-		  ifTrue: [ wormholeExit ]
-		  ifFalse: [
-			  aSpaceshipPosition = wormholeExit
-				  ifTrue: [ wormholeEntry ]
-				  ifFalse: [ aSpaceshipPosition ] ]
+	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
+	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ].
+	^ aSpaceshipPosition
 ]
 
-{ #category : 'behavior' }
+{ #category : 'initialization' }
 Board >> correctPositionIf: aSpaceship passTheLine: aSpaceshipPosition withLapLimit: lapLimit [
-	| lapsCompleted newPosition totalLaps |
-
-	lapsCompleted := aSpaceshipPosition // aSize.
-	newPosition := aSpaceshipPosition \\ aSize.
-
+	| lapsCompleted newPosition |
+	lapsCompleted := aSpaceshipPosition // self sizeInTiles.
+	newPosition := aSpaceshipPosition \\ self sizeInTiles.
 	aSpaceship incrementLapsBy: lapsCompleted.
-	totalLaps := aSpaceship getLapsCompleted.
-
-	"Si justo alcanza la meta, devolver finishLine"
-	(totalLaps >= lapLimit ) ifTrue: [
-		^ aSize
-	].
-
+	aSpaceship getLapsCompleted >= lapLimit ifTrue: [ ^ self sizeInTiles ].
 	^ newPosition
-
-
 ]
 
-{ #category : 'behavior' }
+{ #category : 'initialization' }
 Board >> createPositionTable: spaceships [
-
-	^ PositionTable with: spaceships and: aSize
+	^ PositionTable with: spaceships and: self sizeInTiles
 ]
 
 { #category : 'initialization' }
 Board >> getSize [
-	(isInParcecs) ifTrue: [ ^ aSize  ].
+	isInParcecs ifTrue: [ ^ self sizeInTiles ].
+	^ self sizeInTiles * 3
 
-	^ aSize *3
 ]
 
 { #category : 'as yet unclassified' }
@@ -201,19 +179,33 @@ Board >> getTiles [
 	^ tiles 
 ]
 
-{ #category : 'testing' }
+{ #category : 'initialization' }
 Board >> hasWormholeFrom: aWormholeEntry to: aWormholeExit [
-	(isInParcecs) ifTrue: [ ^ wormholeEntry = aWormholeEntry and: wormholeExit = aWormholeExit ].
-
-	^ wormholeEntry = (aWormholeEntry //3) and: wormholeExit = (aWormholeExit //3)
+	isInParcecs ifTrue: [
+		^ self wormholeEntryTile = aWormholeEntry and: [ self wormholeExitTile = aWormholeExit ] ].
+	^ self wormholeEntryTile = (aWormholeEntry // 3) and: [ self wormholeExitTile = (aWormholeExit // 3) ]
 ]
 
 { #category : 'initialization' }
-Board >> initializeWith: aTileCollection andSize:size andWormholeFrom: aWormholeEntry to: aWormholeExit valueIsInParcecs: ifItIsInParcecs [
-
-	aSize := size.
+Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anEntry to: anExit valueIsInParcecs: ifItIsInParcecs [
+	length := aLength.
 	tiles := aTileCollection.
-	wormholeEntry := aWormholeEntry.
-	wormholeExit := aWormholeExit.
-	isInParcecs := ifItIsInParcecs 
+	wormholeEntry := anEntry.
+	wormholeExit := anExit.
+	isInParcecs := ifItIsInParcecs
+]
+
+{ #category : 'initialization' }
+Board >> sizeInTiles [
+	^ length asWholeParsecs
+]
+
+{ #category : 'initialization' }
+Board >> wormholeEntryTile [
+	^ wormholeEntry asWholeParsecs
+]
+
+{ #category : 'initialization' }
+Board >> wormholeExitTile [
+	^ wormholeExit asWholeParsecs
 ]

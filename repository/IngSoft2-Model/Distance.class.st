@@ -33,15 +33,35 @@ Distance >> < anotherDistance [
 	^ lightYears < anotherDistance asLightYears
 ]
 
+{ #category : 'converting' }
+Distance >> <= anotherDistance [
+	^ lightYears <= anotherDistance asLightYears
+]
+
 { #category : 'as yet unclassified' }
 Distance >> = anotherDistance [
 	^ (anotherDistance isKindOf: Distance)
 		and: [ lightYears = anotherDistance asLightYears ]
 ]
 
+{ #category : 'converting' }
+Distance >> > anotherDistance [
+	^ lightYears > anotherDistance asLightYears
+]
+
 { #category : 'as yet unclassified' }
 Distance >> asLightYears [
 	^ lightYears
+]
+
+{ #category : 'converting' }
+Distance >> asParsecs [
+	^ lightYears / 3
+]
+
+{ #category : 'as yet unclassified' }
+Distance >> asWholeParsecs [
+	^ self asParsecs floor
 ]
 
 { #category : 'as yet unclassified' }

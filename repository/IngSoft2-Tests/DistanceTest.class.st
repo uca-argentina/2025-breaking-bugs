@@ -14,10 +14,32 @@ DistanceTest >> testAddingDistancesInDifferentUnits [
 ]
 
 { #category : 'tests' }
+DistanceTest >> testComparesDistancesInDifferentUnits [
+	self assert: (Distance inParsecs: 1) <= (Distance inLightYears: 3).
+	self assert: (Distance inParsecs: 2) > (Distance inLightYears: 3).
+	self deny: (Distance inLightYears: 3) > (Distance inParsecs: 1)
+]
+
+{ #category : 'tests' }
+DistanceTest >> testConvertsLightYearsToParsecs [
+	self assert: (Distance inLightYears: 12) asParsecs equals: 4
+]
+
+{ #category : 'tests' }
+DistanceTest >> testConvertsToWholeParsecs [
+	self assert: (Distance inLightYears: 14) asWholeParsecs equals: 4
+]
+
+{ #category : 'tests' }
 DistanceTest >> testOneParsecEqualsThreeLightYears [
 	self
 		assert: (Distance inParsecs: 1)
 		equals: (Distance inLightYears: 3)
+]
+
+{ #category : 'tests' }
+DistanceTest >> testParsecsAndLightYearsAreEquivalent [
+	self assert: (Distance inParsecs: 4) equals: (Distance inLightYears: 12)
 ]
 
 { #category : 'tests' }
