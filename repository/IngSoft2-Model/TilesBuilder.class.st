@@ -11,24 +11,20 @@ Class {
 		'moonwalkPercentage',
 		'hyperJumpPercentage',
 		'atomicBombPercentage',
-		'cardTitlePercentage',
-		'isInParcecs'
+		'cardTitlePercentage'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
 
 { #category : 'instance creation' }
-TilesBuilder class >> with: finishLine [
-	^ self new initializeWith: finishLine andValuesInParcecs: true.
+TilesBuilder class >> forLength: aDistance [
+	^ self new initializeWith: aDistance asWholeParsecs
 ]
 
 { #category : 'instance creation' }
-TilesBuilder class >> withInLightYears: finishLine [
-	
-	| finishLineInParcecs |
-	finishLineInParcecs := finishLine // 3.
-	^ self new initializeWith: finishLineInParcecs andValuesInParcecs: false.
+TilesBuilder class >> with: finishLine [
+	^ self forLength: (Distance inParsecs: finishLine)
 ]
 
 { #category : 'behavior' }
@@ -78,22 +74,6 @@ TilesBuilder >> initializeWith: aSize [
 	cardTitlePercentage := 0.
 ]
 
-{ #category : 'initialize' }
-TilesBuilder >> initializeWith: aSize andValuesInParcecs: ifInIsParcecs [
-	size := aSize.
-	isInParcecs := ifInIsParcecs .
-	numberOfPositionsToGoBack := 4.
-	aTileCollection := (1 to: size+1) collect: [ :i |
-		                   Tile with: NoEffect new ].
-	noEffectPercentage := 40.
-	blackholePercentage := 20.
-	hyperSpaceJumpPercentage := 20.
-	moonwalkPercentage := 10.
-	hyperJumpPercentage := 8.
-	atomicBombPercentage := 2.
-	cardTitlePercentage := 0.
-]
-
 { #category : 'behavior' }
 TilesBuilder >> setForMoonwalk: aNumberOfPositionsToGoBack [
 
@@ -114,10 +94,11 @@ TilesBuilder >> setRandomness: aCollectionOfPercentages [
 ]
 
 { #category : 'behavior' }
-TilesBuilder >> with: anEffect at: aPosition [
+TilesBuilder >> with: anEffect at: aTileNumber [
+	aTileCollection at: aTileNumber + 1 put: (Tile with: anEffect)
+]
 
-	| positionToSet |
-	(isInParcecs )ifTrue: [positionToSet := aPosition ] ifFalse:[positionToSet :=aPosition //3 ] .
-
-	aTileCollection at: positionToSet + 1 put: (Tile with: anEffect)
+{ #category : 'behavior' }
+TilesBuilder >> with: anEffect atDistance: aDistance [
+	self with: anEffect at: aDistance asWholeParsecs
 ]

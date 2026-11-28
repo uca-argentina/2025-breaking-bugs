@@ -55,13 +55,13 @@ BoardTest >> testCreatingABoardWithSizeInLightYearsAndWormholeAndTiles [
 	aSpaceship1 := Spaceship new. 
 	finishLine := 75.
 
-	tileBuilder := TilesBuilder withInLightYears: finishLine.
+	tileBuilder := TilesBuilder forLength: (Distance inLightYears: finishLine).
 	tileBuilder
-		with: AtomicBomb new at: 9;
-		with: BlackHole new at: 27;
-		with: (HyperJump withDescendingParsecsFrom: 90 step: 30) at: 30;
-		with: (MoonWalk for: 6) at: 57;
-		with: HyperSpaceJump new at: 48.
+		with: AtomicBomb new atDistance: (Distance inLightYears: 9);
+		with: BlackHole new atDistance: (Distance inLightYears: 27);
+		with: (HyperJump withDescendingParsecsFrom: 90 step: 30) atDistance: (Distance inLightYears: 30);
+		with: (MoonWalk for: 6) atDistance: (Distance inLightYears: 57);
+		with: HyperSpaceJump new atDistance: (Distance inLightYears: 48).
 
 	tileCollection := tileBuilder build.
 
@@ -129,6 +129,32 @@ BoardTest >> testLapsIncrementByTwoWhenPassingBoardTwice [
 
 	aGame playRound.
 	self assert: (aGame getLapsCompletedOf: aSpaceship) equals: 2.
+]
+
+{ #category : 'tests' }
+BoardTest >> testMoonWalkWrapsToPreviousLapOnBoardInLightYears [
+
+	| aSpaceship aSpaceship2 aGame aBoard aTileBuilder |
+	aSpaceship := Spaceship new.
+	aSpaceship2 := Spaceship new.
+	aTileBuilder := TilesBuilder forLength: (Distance inLightYears: 60).
+	aTileBuilder with: (MoonWalk for: 6) atDistance: (Distance inLightYears: 12).
+	aBoard := Board
+		          withSizeInLightYears: 60
+		          andWormholeFrom: 24
+		          to: 45
+		          and: aTileBuilder build.
+	aGame := GameBuilder new
+		         addSpaceship: aSpaceship;
+		         addSpaceship: aSpaceship2;
+		         addBoard: aBoard;
+		         setLapsToWinTo: 2;
+		         addDice: (SequentialFixedDice onFaces: #( 25 24 ));
+		         build.
+	aGame playRound.
+
+	self assert: (aGame getPositionOf: aSpaceship) equals: 19.
+	self assert: (aGame getLapsCompletedOf: aSpaceship) equals: 0
 ]
 
 { #category : 'tests' }

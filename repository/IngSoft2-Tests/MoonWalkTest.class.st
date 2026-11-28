@@ -35,6 +35,32 @@ MoonWalkTest >> testMoonWalkDoesNotMoveSpaceshipBelowStartWhenInFirstLap [
 ]
 
 { #category : 'tests' }
+MoonWalkTest >> testMoonWalkWrapsToPreviousLapOnBoardInLightYears [
+
+	| aSpaceship aSpaceship2 aGame aBoard aTileBuilder |
+	aSpaceship := Spaceship new.
+	aSpaceship2 := Spaceship new.
+	aTileBuilder := TilesBuilder forLength: (Distance inLightYears: 60).
+	aTileBuilder with: (MoonWalk for: 6) atDistance: (Distance inLightYears: 12).
+	aBoard := Board
+		          withSizeInLightYears: 60
+		          andWormholeFrom: 24
+		          to: 45
+		          and: aTileBuilder build.
+	aGame := GameBuilder new
+		         addSpaceship: aSpaceship;
+		         addSpaceship: aSpaceship2;
+		         addBoard: aBoard;
+		         setLapsToWinTo: 2;
+		         addDice: (SequentialFixedDice onFaces: #( 25 24 ));
+		         build.
+	aGame playRound.
+
+	self assert: (aGame getPositionOf: aSpaceship) equals: 19.
+	self assert: (aGame getLapsCompletedOf: aSpaceship) equals: 0
+]
+
+{ #category : 'tests' }
 MoonWalkTest >> testWhenMoonWalkPushesSpaceshipBackPastZeroThenItWrapsToPreviousLap [
 
 	| aSpaceship aSpaceship2 aSpaceship3 aGameBuilder finishLine aGame aBoard aTileBuilder aTileCollection |
