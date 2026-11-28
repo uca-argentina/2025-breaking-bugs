@@ -24,10 +24,9 @@ Card >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: 
 
 { #category : 'adding' }
 Card >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
-	Error signal: 'The way the redo card was implemented is not correct'
+
 ]
 
 { #category : 'adding' }
 Card >> redoAsPermanentBy: aSpaceship on: aTargetSpaceship in: aGame [
-	Error signal: 'The way the redo card was implemented is not correct'
 ]

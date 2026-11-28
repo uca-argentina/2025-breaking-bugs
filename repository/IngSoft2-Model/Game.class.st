@@ -146,9 +146,9 @@ Game >> initializeWith: aBoard and: aCollectionOfSpacehips and: aCollectionOfDic
 	lastTileEffectApplied := NoEffect new
 ]
 
-{ #category : 'accessing' }
+{ #category : 'behavior' }
 Game >> lastActivePermanentCard [
-
+	activePermanentCards ifEmpty: [ ^ NoEffectCard new ].
 	^ activePermanentCards removeLast
 ]
 

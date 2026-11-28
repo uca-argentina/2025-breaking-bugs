@@ -102,6 +102,25 @@ RedoCardTest >> testRedoCardAfterRepeatOfHyperJumpReappliesOriginalEffect [
 ]
 
 { #category : 'tests' }
+RedoCardTest >> testRedoingACancelationWithNoActivePermanentCardsHasNoEffect [
+
+	| aCancelationCard aRedoCard aSpaceship aGame |
+	aCancelationCard := CancelationCard new.
+	aRedoCard := RedoCard new.
+	aSpaceship := Spaceship with: (OrderedCollection with: aCancelationCard with: aRedoCard).
+	aGame := GameBuilder new
+		         addSpaceship: aSpaceship;
+		         addBoard: (Board withSize: 90 andWormholeFrom: 80 to: 89);
+		         addDice: (FixedDice onFace: 6);
+		         build.
+
+	aGame playInstant: aCancelationCard of: aSpaceship on: NoEffectCard new.
+
+	self shouldnt: [ aGame playInstant: aRedoCard of: aSpaceship to: nil ] raise: Error.
+	self assert: aGame numberOfActivePermanentCards equals: 0
+]
+
+{ #category : 'tests' }
 RedoCardTest >> testWhenUsingARedoCardAfterUsingACancellationCardThenTheFirstActivePermanentCardIsCancelled [
 
 	| aGame aSpaceship aGameBuilder position1 aSpeedCard aRedoCard anotherSpeedCard aCancellationCard lastCard |
@@ -251,7 +270,7 @@ RedoCardTest >> testWhenUsingARedoCardAfterUsingAnAccelerationCardThenAllSpacesh
 ]
 
 { #category : 'tests' }
-RedoCardTest >> testWhenUsingARedoCardHavingNotUsedOtherBeforeThenError [
+RedoCardTest >> testWhenUsingARedoCardHavingNotUsedOtherBeforeThenItHasNoEffect [
 
 	| aGame aSpaceship aGameBuilder position1 aRedoCard |
 	position1 := 6.
@@ -263,9 +282,8 @@ RedoCardTest >> testWhenUsingARedoCardHavingNotUsedOtherBeforeThenError [
 		         addBoard: (Board withSize: 90 andWormholeFrom: 80 to: 89);
 		         addDice: (FixedDice onFace: position1);
 		         build.
-	
-	self
-		should: [ aGame playRoundUsing: aRedoCard of: aSpaceship. ]
-		raise: Error
-		withMessageText: 'The way the redo card was implemented is not correct'
+
+	aGame playRoundUsing: aRedoCard of: aSpaceship.
+
+	self assert: (aGame getPositionOf: aSpaceship) equals: position1
 ]
