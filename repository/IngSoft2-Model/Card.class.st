@@ -18,18 +18,16 @@ Card >> compareID: anId [
 	self subclassResponsibility
 ]
 
-{ #category : 'behavior' }
-Card >> isInstant [
-
-	self subclassResponsibility
-]
-
-{ #category : 'behavior' }
-Card >> isPermanent [
-
-	self subclassResponsibility
+{ #category : 'adding' }
+Card >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: aGame [
 ]
 
 { #category : 'adding' }
-Card >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: aGame [
+Card >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
+	Error signal: 'The way the redo card was implemented is not correct'
+]
+
+{ #category : 'adding' }
+Card >> redoAsPermanentBy: aSpaceship on: aTargetSpaceship in: aGame [
+	Error signal: 'The way the redo card was implemented is not correct'
 ]

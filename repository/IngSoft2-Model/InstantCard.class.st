@@ -11,19 +11,13 @@ self subclassResponsibility
 ]
 
 { #category : 'behavior' }
-InstantCard >> isInstant [
-
-	^ true.
-]
-
-{ #category : 'behavior' }
-InstantCard >> isPermanent [
-
-	^ false
-]
-
-{ #category : 'behavior' }
 InstantCard >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: aGame [
 	self implementEffect: aPermanentCard by: aSpaceship to: aTargetSpaceship in: aGame.
 	aGame removeActivePermanentCard: aPermanentCard
+]
+
+{ #category : 'behavior' }
+InstantCard >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
+	self implementEffect: NoEffectCard new by: aSpaceship to: aTargetSpaceship in: aGame
+
 ]

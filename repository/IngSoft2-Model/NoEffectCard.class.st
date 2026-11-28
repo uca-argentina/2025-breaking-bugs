@@ -30,17 +30,6 @@ NoEffectCard >> implementEffectTo: aSpaceship in: aGame [
 ]
 
 { #category : 'behavior' }
-NoEffectCard >> isInstant [
-	^ false.
-]
-
-{ #category : 'behavior' }
-NoEffectCard >> isPermanent [
-
-	^ false
-]
-
-{ #category : 'behavior' }
 NoEffectCard >> undoEffect: aGame to: anUndefinedObject [
 
 	

@@ -27,3 +27,8 @@ CancelationCard >> implementEffect: aPermanentCard by: aSpaceship to: aTargetSpa
 CancelationCard >> initialize [
 id := 'CancelationCard-' , (0 to: 9999) atRandom asString.
 ]
+
+{ #category : 'initialization' }
+CancelationCard >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
+	self implementEffect: aGame lastActivePermanentCard by: aSpaceship to: aTargetSpaceship in: aGame
+]

@@ -21,15 +21,8 @@ PermanentCard >> implementEfectBy: aSpaceship on: aTargetSpaceship in: aGame [
 ]
 
 { #category : 'behavior' }
-PermanentCard >> isInstant [
-
-	^false
-]
-
-{ #category : 'behavior' }
-PermanentCard >> isPermanent [
-
-	^true.
+PermanentCard >> redoAsPermanentBy: aSpaceship on: aTargetSpaceship in: aGame [
+	self implementEfectBy: aSpaceship on: aTargetSpaceship in: aGame
 ]
 
 { #category : 'behavior' }
