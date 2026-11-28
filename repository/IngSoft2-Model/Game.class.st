@@ -22,6 +22,11 @@ Game class >> with: aBoard and: spaceships and: dice and: lapsToWin [
 	^ self new initializeWith: aBoard and: spaceships and: dice and: lapsToWin.
 ]
 
+{ #category : 'initialization' }
+Game >> addActivePermanentCard: aPermanentCard [
+	activePermanentCards add: aPermanentCard
+]
+
 { #category : 'testing' }
 Game >> checkIfGameHasAlreadyFinished [
 
@@ -288,17 +293,12 @@ Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship
 	activatedAtomicBomb ifFalse: [battle checkForBattleIfNeededWith: aSpaceship].
 	hasFinished := aSpaceship hasReached: lapsToWin.
 	
-	"Si el destino no es valido entonces la carta pierde su efecto"
 	targetSpaceship := self checkValid: aTargetSpaceship for: aSpaceship inCard: aCard.
 	card := aCard checkIfEffectCanBeApplyToTarget: targetSpaceship.
 	
 	card := aSpaceship extractCardIfAvailable: card.
-	card class = CancelationCard
-		ifTrue: [
-		card implementEffect: activePermanentCards last by: aSpaceship to: aTargetSpaceship in: self.]
-		ifFalse: [ card implementEfectBy: aSpaceship on: targetSpaceship in: self ].
-
-	card isPermanent ifTrue: [ activePermanentCards add: card ].
+	card implementEfectBy: aSpaceship on: targetSpaceship in: self.
+	card addToActiveCardsOf: self
 ]
 
 { #category : 'behavior' }

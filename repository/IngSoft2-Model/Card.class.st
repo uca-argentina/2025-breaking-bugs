@@ -8,6 +8,10 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
+{ #category : 'adding' }
+Card >> addToActiveCardsOf: aGame [
+]
+
 { #category : 'comparing' }
 Card >> compareID: anId [ 
 

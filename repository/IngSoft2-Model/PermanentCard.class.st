@@ -6,6 +6,11 @@ Class {
 }
 
 { #category : 'behavior' }
+PermanentCard >> addToActiveCardsOf: aGame [
+	aGame addActivePermanentCard: self
+]
+
+{ #category : 'behavior' }
 PermanentCard >> checkIfEffectCanBeApplyToTarget: aTargetSpaceship [ 
 	self subclassResponsibility
 ]
