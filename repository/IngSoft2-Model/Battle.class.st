@@ -21,7 +21,7 @@ Battle >> checkForBattleIfNeededWith: aSpaceship [
 	opponent := spaceships
 		detect: [ :other | 
 			other ~= aSpaceship and: [ 
-				other getPosition = aSpaceship getPosition and: [ 
+				(other isOnSameTileAs: aSpaceship) and: [ 
 					(other hasHimAsMercenary: aSpaceship) not 
 				]
 			]
@@ -69,5 +69,5 @@ Battle >> resolveBattleBetween: aSpaceship and: opponent [
 	spaceshipDiceValue > oponentDiceValue ifTrue: [ loser :=  opponent].
 	loser lowerAShield. 
 	loser moveToPosition: 0.
-	loser getMercenaries do: [:mercenary | mercenary lowerAShield ].
+	loser lowerShieldsOfMercenaries
 ]

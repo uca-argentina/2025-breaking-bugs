@@ -172,16 +172,37 @@ Spaceship >> initializeWithPosition: aPosition laps: aLaps shields: aShields tur
 	^ self
 ]
 
+{ #category : 'getter' }
+Spaceship >> isAheadOf: anotherSpaceship [
+	^ anotherSpaceship isBehindLaps: laps position: position
+]
+
 { #category : 'testing' }
 Spaceship >> isAtPosition: aPosition [
 
 	^ position = aPosition
 ]
 
+{ #category : 'getter' }
+Spaceship >> isBehindLaps: someLaps position: aPosition [
+	laps = someLaps ifTrue: [ ^ position < aPosition ].
+	^ laps < someLaps
+]
+
+{ #category : 'getter' }
+Spaceship >> isOnSameTileAs: anotherSpaceship [
+	^ anotherSpaceship isAtPosition: position
+]
+
 { #category : 'behavior' }
 Spaceship >> lowerAShield [
 
 	shields > 0 ifTrue: [ shields := shields - 1 ]
+]
+
+{ #category : 'getter' }
+Spaceship >> lowerShieldsOfMercenaries [
+	mercenaries do: [ :aMercenary | aMercenary lowerAShield ]
 ]
 
 { #category : 'behavior' }
