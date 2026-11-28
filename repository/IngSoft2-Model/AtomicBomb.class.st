@@ -7,7 +7,7 @@ Class {
 
 { #category : 'operations' }
 AtomicBomb >> applyTo: aSpaceship in: aGame [
-
-	aGame produceAtomicBombEffectTo: aSpaceship.
+	aGame spaceshipsDo: [ :ship | ship receiveAtomicBomb ].
+	aGame disableBattleForThisTurn.
 	aGame registerAppliedEffect: self
 ]

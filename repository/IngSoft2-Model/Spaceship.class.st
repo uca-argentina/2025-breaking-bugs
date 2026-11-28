@@ -263,6 +263,12 @@ Spaceship >> penalize [
 	turnsPenalize := 0
 ]
 
+{ #category : 'getter' }
+Spaceship >> receiveAtomicBomb [
+	self moveToPosition: 0.
+	self lowerAShield
+]
+
 { #category : 'testing' }
 Spaceship >> receiveCard: aCard [
 	cards add: aCard

@@ -283,15 +283,6 @@ Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship
 ]
 
 { #category : 'behavior' }
-Game >> produceAtomicBombEffectTo: aSpaceship [
-
-	spaceships do: [ :ship |
-		ship moveToPosition: 0 .
-		ship lowerAShield ].
-	self disableBattleForThisTurn.
-]
-
-{ #category : 'behavior' }
 Game >> registerAppliedEffect: anEffect [
 
 	lastTileEffectApplied := anEffect
@@ -307,4 +298,9 @@ Game >> registerThrownCard: aCard [
 Game >> removeActivePermanentCard: aPermanentCard [
 	activePermanentCards := activePermanentCards reject: [ :card |
 		                        card == aPermanentCard ]
+]
+
+{ #category : 'initialization' }
+Game >> spaceshipsDo: aBlock [
+	spaceships do: aBlock
 ]
