@@ -45,27 +45,6 @@ Game >> checkValid: aTargetSpaceship for: spaceship inCard: aCard [
     
 ]
 
-{ #category : 'roll' }
-Game >> correctPositionOf: aSpaceship to: numberOfPositionsToGoBack [
-	| currentPosition newPosition boardSize currentLap |
-	boardSize := board getSize.
-	currentPosition := aSpaceship getPosition.
-	currentLap := aSpaceship getLapsCompleted.
-	
-	newPosition := currentPosition - numberOfPositionsToGoBack.
-
-	newPosition < 0 ifTrue: [
-		currentLap = 0 ifTrue: [
-			^ 0
-		]. 
-		aSpaceship decrementLapsBy: 1.
-		^ boardSize + newPosition 
-	].
-
-	^ newPosition
-
-]
-
 { #category : 'initialization' }
 Game >> disableBattleForThisTurn [
 
@@ -176,6 +155,13 @@ Game >> makeAllSpaceShipsMoveAtLowerVelocity [
 
 	spaceships do: [ :spaceship |
 		spaceship moveAtLowerVelocity ]
+]
+
+{ #category : 'behavior' }
+Game >> moveBackAllExcept: aSpaceship by: numberOfTiles [
+
+	(spaceships reject: [ :each | each == aSpaceship ]) do: [ :ship |
+		ship moveBack: numberOfTiles on: board ]
 ]
 
 { #category : 'behavior' }
@@ -303,19 +289,6 @@ Game >> produceAtomicBombEffectTo: aSpaceship [
 		ship moveToPosition: 0 .
 		ship lowerAShield ].
 	self disableBattleForThisTurn.
-]
-
-{ #category : 'behavior' }
-Game >> produceMoonwalkEffectTo: aSpaceship with: aNumberOfPositionsToGoBack [
-
-	| otherSpaceships newPosition |
-	otherSpaceships := spaceships reject: [ :each |
-		                   each == aSpaceship ].
-
-	otherSpaceships do: [ :ship |
-		newPosition := self correctPositionOf: ship to: aNumberOfPositionsToGoBack.
-		ship moveToPosition: newPosition]
-
 ]
 
 { #category : 'behavior' }

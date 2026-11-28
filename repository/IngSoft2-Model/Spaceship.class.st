@@ -66,12 +66,6 @@ Spaceship >> canPlay [
 ]
 
 { #category : 'behavior' }
-Spaceship >> decrementLapsBy: lapsIncremented [
-	
-	laps := laps - lapsIncremented
-]
-
-{ #category : 'behavior' }
 Spaceship >> extractCardIfAvailable: aCard [ 
 	| foundCard |
 	"REVISAR"
@@ -227,6 +221,17 @@ Spaceship >> moveAtHigherVelocity [
 Spaceship >> moveAtLowerVelocity [
 
 	velocity := velocity - 1
+]
+
+{ #category : 'getter' }
+Spaceship >> moveBack: numberOfTiles on: aBoard [
+
+	| newPosition |
+	newPosition := position - numberOfTiles.
+	newPosition >= 0 ifTrue: [ ^ self moveToPosition: newPosition ].
+	laps = 0 ifTrue: [ ^ self moveToPosition: 0 ].
+	laps := laps - 1.
+	self moveToPosition: aBoard getSize + newPosition
 ]
 
 { #category : 'move' }
