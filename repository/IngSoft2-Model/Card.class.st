@@ -29,3 +29,7 @@ Card >> isPermanent [
 
 	self subclassResponsibility
 ]
+
+{ #category : 'adding' }
+Card >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: aGame [
+]

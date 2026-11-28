@@ -204,7 +204,7 @@ Game >> playInstant: aRepeatCard of: aSpaceship to: aTargetSpaceship [
 		to: aTargetSpaceship
 ]
 
-{ #category : 'behavior' }
+{ #category : 'getter' }
 Game >> playInstant: anInstantCard of: aSpaceship with: aPermanentCard to: aTargetSpaceship [
 
 	| realCard instantCard aSpaceshipInGame aTargetSpaceshipInGame |
@@ -213,19 +213,14 @@ Game >> playInstant: anInstantCard of: aSpaceship with: aPermanentCard to: aTarg
 		                          detect: [ :each | each = aTargetSpaceship ]
 		                          ifNone: [ nil ].
 	instantCard := aSpaceshipInGame extractCardIfAvailable: anInstantCard.
-	instantCard isInstant ifFalse: [ ^ nil ].
 	realCard := activePermanentCards
 		            detect: [ :each | each = aPermanentCard ]
-		            ifNone: [
-			            NoEffectCard new
-			            "Error signal: 'The card wanted is not active'" ].
+		            ifNone: [ NoEffectCard new ].
 	instantCard
-		implementEffect: realCard
-		by: aSpaceshipInGame
+		playAsInstantBy: aSpaceshipInGame
 		to: aTargetSpaceshipInGame
-		in: self.
-	activePermanentCards := activePermanentCards reject: [ :card |
-		                        card == realCard ]
+		on: realCard
+		in: self
 ]
 
 { #category : 'behavior' }
@@ -333,4 +328,10 @@ Game >> registerAppliedEffect: anEffect [
 Game >> registerThrownCard: aCard [
 
 	cardsThrown := aCard
+]
+
+{ #category : 'getter' }
+Game >> removeActivePermanentCard: aPermanentCard [
+	activePermanentCards := activePermanentCards reject: [ :card |
+		                        card == aPermanentCard ]
 ]

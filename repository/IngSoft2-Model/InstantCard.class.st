@@ -21,3 +21,9 @@ InstantCard >> isPermanent [
 
 	^ false
 ]
+
+{ #category : 'behavior' }
+InstantCard >> playAsInstantBy: aSpaceship to: aTargetSpaceship on: aPermanentCard in: aGame [
+	self implementEffect: aPermanentCard by: aSpaceship to: aTargetSpaceship in: aGame.
+	aGame removeActivePermanentCard: aPermanentCard
+]
